@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://florianchapon.github.io/youtube-plus/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://florianchapon.github.io/youtube-plus/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://florianchapon.github.io/youtube-plus/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://florianchapon.github.io/youtube-plus/en/"/>
+  </url>
+  <url>
+    <loc>https://florianchapon.github.io/youtube-plus/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://florianchapon.github.io/youtube-plus/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://florianchapon.github.io/youtube-plus/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://florianchapon.github.io/youtube-plus/en/"/>
+  </url>
+</urlset>

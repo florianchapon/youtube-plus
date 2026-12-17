@@ -4,21 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>YouTube Plus : lecteur flottant, captures et volume progressif</title>
-  <meta name="description" content="Extension Chrome qui ajoute au lecteur YouTube une fenêtre flottante, la capture d&#x27;écran en un clic, un volume progressif et un mode cinéma agrandi.">
+  <title>YouTube Plus : extension Chrome, lecteur flottant, captures</title>
+  <meta name="description" content="Extension Chrome gratuite pour YouTube : lecteur flottant (picture-in-picture), capture d&#x27;écran en un clic, volume progressif et mode cinéma agrandi.">
   <meta name="author" content="Florian Chapon">
   <link rel="canonical" href="https://florianchapon.github.io/youtube-plus/fr/">
   <link rel="alternate" hreflang="en" href="https://florianchapon.github.io/youtube-plus/en/">
   <link rel="alternate" hreflang="fr" href="https://florianchapon.github.io/youtube-plus/fr/">
   <link rel="alternate" hreflang="x-default" href="https://florianchapon.github.io/youtube-plus/en/">
 
-  <meta property="og:title" content="YouTube Plus : lecteur flottant, captures et volume progressif">
-  <meta property="og:description" content="Extension Chrome qui ajoute au lecteur YouTube une fenêtre flottante, la capture d&#x27;écran en un clic, un volume progressif et un mode cinéma agrandi.">
+  <meta property="og:title" content="YouTube Plus : extension Chrome, lecteur flottant, captures">
+  <meta property="og:description" content="Extension Chrome gratuite pour YouTube : lecteur flottant (picture-in-picture), capture d&#x27;écran en un clic, volume progressif et mode cinéma agrandi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://florianchapon.github.io/youtube-plus/fr/">
+  <meta property="og:site_name" content="YouTube Plus">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://florianchapon.github.io/youtube-plus/ressources/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Les boutons de YouTube Plus dans le lecteur YouTube : volume progressif, mode cinéma, capture d&#x27;écran et lecteur flottant">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "YouTube Plus", "description": "Extension Chrome gratuite pour YouTube : lecteur flottant (picture-in-picture), capture d'écran en un clic, volume progressif et mode cinéma agrandi.", "url": "https://florianchapon.github.io/youtube-plus/fr/", "inLanguage": "fr", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "softwareVersion": "1.6.1", "installUrl": "https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo", "image": "https://florianchapon.github.io/youtube-plus/ressources/share.jpg", "featureList": ["Lecteur flottant", "Capture d'écran", "Volume progressif", "Mode cinéma"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Florian Chapon", "url": "https://florian-chapon.fr/"}}, {"@type": "VideoObject", "name": "YouTube Plus", "description": "Une extension Chrome gratuite : fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi.", "thumbnailUrl": "https://florianchapon.github.io/youtube-plus/ressources/share.jpg", "contentUrl": "https://florianchapon.github.io/youtube-plus/ressources/teaser.mp4", "uploadDate": "2026-12-17T00:00:00+01:00", "duration": "PT45S"}]}</script>
 
   <link rel="icon" type="image/png" sizes="128x128" href="../ressources/icon.png">
   <script>document.documentElement.classList.add("js"); try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preload" as="image" href="../ressources/teaser.webp" fetchpriority="high">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/analytics.js" defer></script>
@@ -55,9 +65,9 @@
   <div class="wrap hero">
     <div class="intro">
       <h1>Quatre outils, directement dans le lecteur YouTube</h1>
-      <p class="hero-sub">Fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi.</p>
+      <p class="hero-sub">Une extension Chrome gratuite : fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi.</p>
     </div>
-    <video class="teaser" src="../ressources/teaser.mp4" poster="../ressources/teaser.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi."></video>
+    <video class="teaser" src="../ressources/teaser.mp4" poster="../ressources/teaser.webp" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Une extension Chrome gratuite : fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi."></video>
     <div class="install">
       <div class="actions">
         <a class="btn btn-white" href="https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo" target="_blank" rel="noopener">Ajouter à Chrome</a>
@@ -74,28 +84,28 @@
     <p class="lead">Des boutons rouges dans ton lecteur YouTube. Simple comme bonjour.</p>
     <div class="row">
       <article class="card feature">
-        <img src="../ressources/feature-floating.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-floating.webp" alt="Vidéo YouTube en fenêtre flottante au-dessus d&#x27;un document de travail" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-floating"/></svg>
-          <div><h3>Lecteur flottant</h3><p>La vidéo reste au-dessus de tes autres applications pendant que tu travailles.</p></div>
+          <div><h3>Lecteur flottant</h3><p>La vidéo reste au-dessus de tes autres applications (picture-in-picture) pendant que tu travailles.</p></div>
         </div>
       </article>
       <article class="card feature">
-        <img src="../ressources/feature-screenshot.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-screenshot.webp" alt="Capture d&#x27;écran d&#x27;une vidéo YouTube enregistrée depuis le lecteur" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-screenshot"/></svg>
           <div><h3>Capture d&#x27;écran</h3><p>Enregistre l&#x27;image en cours en un clic.</p></div>
         </div>
       </article>
       <article class="card feature">
-        <img src="../ressources/feature-volume.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-volume.webp" alt="Comparaison du volume de YouTube et du volume progressif de YouTube Plus" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-volume"/></svg>
           <div><h3>Volume progressif</h3><p>Un réglage précis, sans sauts de volume.</p></div>
         </div>
       </article>
       <article class="card feature">
-        <img src="../ressources/feature-cinema.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-cinema.webp" alt="Vidéo YouTube agrandie en mode cinéma" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-cinema"/></svg>
           <div><h3>Mode cinéma</h3><p>Une mise en page plus grande et plus immersive.</p></div>

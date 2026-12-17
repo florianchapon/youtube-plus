@@ -4,21 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>YouTube Plus: floating player, screenshots and smooth volume</title>
-  <meta name="description" content="Chrome extension that adds a floating window, one-click screenshots, smooth volume and a larger cinema mode to the YouTube player.">
+  <title>YouTube Plus: Chrome extension, floating player, screenshots</title>
+  <meta name="description" content="Free Chrome extension for YouTube: floating picture-in-picture player, one-click screenshots, smooth volume control and a larger cinema mode.">
   <meta name="author" content="Florian Chapon">
   <link rel="canonical" href="https://florianchapon.github.io/youtube-plus/en/">
   <link rel="alternate" hreflang="en" href="https://florianchapon.github.io/youtube-plus/en/">
   <link rel="alternate" hreflang="fr" href="https://florianchapon.github.io/youtube-plus/fr/">
   <link rel="alternate" hreflang="x-default" href="https://florianchapon.github.io/youtube-plus/en/">
 
-  <meta property="og:title" content="YouTube Plus: floating player, screenshots and smooth volume">
-  <meta property="og:description" content="Chrome extension that adds a floating window, one-click screenshots, smooth volume and a larger cinema mode to the YouTube player.">
+  <meta property="og:title" content="YouTube Plus: Chrome extension, floating player, screenshots">
+  <meta property="og:description" content="Free Chrome extension for YouTube: floating picture-in-picture player, one-click screenshots, smooth volume control and a larger cinema mode.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://florianchapon.github.io/youtube-plus/en/">
+  <meta property="og:site_name" content="YouTube Plus">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://florianchapon.github.io/youtube-plus/ressources/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="YouTube Plus buttons in the YouTube player: smooth volume, cinema mode, screenshot and floating player">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "YouTube Plus", "description": "Free Chrome extension for YouTube: floating picture-in-picture player, one-click screenshots, smooth volume control and a larger cinema mode.", "url": "https://florianchapon.github.io/youtube-plus/en/", "inLanguage": "en", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "softwareVersion": "1.6.1", "installUrl": "https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo", "image": "https://florianchapon.github.io/youtube-plus/ressources/share.jpg", "featureList": ["Floating player", "Screenshot", "Smooth volume", "Cinema mode"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Florian Chapon", "url": "https://florian-chapon.fr/"}}, {"@type": "VideoObject", "name": "YouTube Plus", "description": "A free Chrome extension: floating window, one-click screenshot, smooth volume and a larger cinema mode.", "thumbnailUrl": "https://florianchapon.github.io/youtube-plus/ressources/share.jpg", "contentUrl": "https://florianchapon.github.io/youtube-plus/ressources/teaser.mp4", "uploadDate": "2026-12-17T00:00:00+01:00", "duration": "PT45S"}]}</script>
 
   <link rel="icon" type="image/png" sizes="128x128" href="../ressources/icon.png">
   <script>document.documentElement.classList.add("js"); try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preload" as="image" href="../ressources/teaser.webp" fetchpriority="high">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/analytics.js" defer></script>
@@ -55,9 +65,9 @@
   <div class="wrap hero">
     <div class="intro">
       <h1>Four tools, right inside the YouTube player</h1>
-      <p class="hero-sub">Floating window, one-click screenshot, smooth volume and a larger cinema mode.</p>
+      <p class="hero-sub">A free Chrome extension: floating window, one-click screenshot, smooth volume and a larger cinema mode.</p>
     </div>
-    <video class="teaser" src="../ressources/teaser.mp4" poster="../ressources/teaser.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Floating window, one-click screenshot, smooth volume and a larger cinema mode."></video>
+    <video class="teaser" src="../ressources/teaser.mp4" poster="../ressources/teaser.webp" width="1280" height="720" autoplay muted loop playsinline controls aria-label="A free Chrome extension: floating window, one-click screenshot, smooth volume and a larger cinema mode."></video>
     <div class="install">
       <div class="actions">
         <a class="btn btn-white" href="https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo" target="_blank" rel="noopener">Add to Chrome</a>
@@ -74,28 +84,28 @@
     <p class="lead">Red buttons added to the player. Nothing else to learn.</p>
     <div class="row">
       <article class="card feature">
-        <img src="../ressources/feature-floating.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-floating.webp" alt="YouTube video in a floating window on top of a work document" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-floating"/></svg>
-          <div><h3>Floating player</h3><p>Keep the video on top of your other apps while you work.</p></div>
+          <div><h3>Floating player</h3><p>Keep the video on top of your other apps (picture-in-picture) while you work.</p></div>
         </div>
       </article>
       <article class="card feature">
-        <img src="../ressources/feature-screenshot.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-screenshot.webp" alt="Screenshot of a YouTube video saved from the player" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-screenshot"/></svg>
           <div><h3>Screenshot</h3><p>Capture the current frame in one click.</p></div>
         </div>
       </article>
       <article class="card feature">
-        <img src="../ressources/feature-volume.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-volume.webp" alt="YouTube volume compared with the smooth volume of YouTube Plus" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-volume"/></svg>
           <div><h3>Smooth volume</h3><p>Precise control, without sudden jumps in loudness.</p></div>
         </div>
       </article>
       <article class="card feature">
-        <img src="../ressources/feature-cinema.webp" alt="" width="1200" height="620" loading="lazy">
+        <img src="../ressources/feature-cinema.webp" alt="YouTube video enlarged in cinema mode" width="1200" height="620" loading="lazy">
         <div class="feature-text">
           <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-cinema"/></svg>
           <div><h3>Cinema mode</h3><p>A larger, more immersive layout for the video.</p></div>
