@@ -4,153 +4,149 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO -->
-  <title>YouTube Plus — Améliore ton expérience YouTube</title>
-  <meta name="description" content="YouTube Plus est une extension Chrome qui améliore YouTube avec un lecteur flottant, un contrôle de volume fluide, des captures d’écran et un mode cinéma immersif.">
-  <meta name="keywords" content="extension YouTube, lecteur flottant, picture in picture, contrôle du volume YouTube, capture d’écran YouTube, mode cinéma">
+  <title>YouTube Plus : lecteur flottant, captures et volume progressif</title>
+  <meta name="description" content="Extension Chrome qui ajoute au lecteur YouTube une fenêtre flottante, la capture d&#x27;écran en un clic, un volume progressif et un mode cinéma agrandi.">
   <meta name="author" content="Florian Chapon">
-  
-  <!-- Hreflang -->
+  <link rel="canonical" href="https://florianchapon.github.io/youtube-plus/fr/">
   <link rel="alternate" hreflang="en" href="https://florianchapon.github.io/youtube-plus/en/">
   <link rel="alternate" hreflang="fr" href="https://florianchapon.github.io/youtube-plus/fr/">
   <link rel="alternate" hreflang="x-default" href="https://florianchapon.github.io/youtube-plus/en/">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="YouTube Plus — Améliore ton expérience YouTube">
-  <meta property="og:description" content="Lecteur flottant, contrôle du volume fluide, captures d’écran et mode cinéma pour YouTube.">
+  <meta property="og:title" content="YouTube Plus : lecteur flottant, captures et volume progressif">
+  <meta property="og:description" content="Extension Chrome qui ajoute au lecteur YouTube une fenêtre flottante, la capture d&#x27;écran en un clic, un volume progressif et un mode cinéma agrandi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://florianchapon.github.io/youtube-plus/fr/">
 
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="../ressources/youtube-favicon32.png=s32">
-  <link rel="icon" type="image/png" href="../ressources/youtube-favicon16.png=s16">
-
-
-  <style>
-    /* Le même CSS que précédemment (theme, animations, header, features, footer, hover etc.) */
-    :root {
-      --bg: #f9f9f9;
-      --text: #222;
-      --card: #ffffff;
-      --shadow: rgba(0,0,0,0.12);
-      --transition: 0.35s ease;
-    }
-
-    [data-theme="dark"] {
-      --bg: #121212;
-      --text: #eeeeee;
-      --card: #1e1e1e;
-      --shadow: rgba(0,0,0,0.6);
-    }
-
-    * {
-      transition: background-color var(--transition),
-                  color var(--transition),
-                  box-shadow var(--transition),
-                  transform var(--transition),
-                  opacity var(--transition);
-      cursor: default;
-    }
-
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
-
-    header { background: #ff0000; color: white; padding: 1.8rem 1rem 2.2rem; text-align: center; position: relative; }
-
-    .top-controls { position: absolute; top: 12px; right: 16px; display: flex; gap: 12px; align-items: center; }
-
-    .top-controls button { background: transparent; border: none; font-size: 0.85rem; font-weight: bold; letter-spacing: 0.05em; cursor: pointer; opacity: 0.7; }
-
-    .top-controls button:hover { opacity: 1; transform: scale(1.15); }
-    .top-controls button.active { opacity: 1; }
-
-    .container { max-width: 900px; margin: auto; padding: 2rem 1rem; }
-
-    .fade { opacity: 0; transform: translateY(6px); }
-    .fade.show { opacity: 1; transform: translateY(0); }
-
-    .features { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
-    .feature { background: var(--card); border-radius: 10px; padding: 1.3rem; flex: 1 1 280px; box-shadow: 0 2px 6px var(--shadow); cursor: pointer; }
-    .feature:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 24px var(--shadow); }
-    .feature h3 { margin-top: 0; color: #e53e3e; }
-
-    .cta { text-align: center; margin: 3.5rem 0; }
-    .btn { background: #ff0000; color: white; padding: 1.1rem 2.8rem; text-decoration: none; border-radius: 8px; font-size: 1.15rem; display: inline-block; cursor: pointer; box-shadow: 0 8px 20px rgba(255,0,0,0.35); }
-    .btn:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(255,0,0,0.55); }
-
-    footer { text-align: center; font-size: 0.9rem; padding: 1.6rem 1rem; color: #777; }
-    footer a { color: inherit; margin: 0 6px; text-decoration: none; font-size: 1.2rem; cursor: pointer; }
-    footer a:hover { transform: scale(1.15); }
-  </style>
+  <link rel="icon" type="image/png" sizes="128x128" href="../ressources/icon.png">
+  <script>document.documentElement.classList.add("js"); try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/analytics.js" defer></script>
 </head>
+<body>
 
-<body data-theme="light">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-floating" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-screenshot" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-cinema" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 10l-2 2 2 2M17 10l2 2-2 2"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6M19 7a8 8 0 010 10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
 
 <header>
-  <div class="top-controls">
-    <button id="enBtn" class="active">EN</button>
-    <button id="frBtn">FR</button>
-    <button id="themeBtn" style="font-size: 1.2rem !important">🌙</button>
+  <div class="wrap bar">
+    <span class="brand"><svg class="logo" aria-hidden="true" width="38" height="38" viewBox="0 0 128 128"><mask id="logo-cut"><rect width="128" height="128" rx="28" fill="#fff"/><rect x="20" y="28" width="88" height="64" rx="12" fill="none" stroke="#000" stroke-width="8"/><rect x="62" y="56" width="38" height="26" rx="6"/></mask><rect width="128" height="128" fill="#fff" mask="url(#logo-cut)"/></svg>YouTube Plus</span>
+    <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="links" id="menu">
+      <a href="#features">Fonctions</a>
+      <a href="#help">Aide</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Langue">
+        <span class="pill"></span>
+        <a href="../fr/" lang="fr" hreflang="fr" data-lang="fr" aria-current="page">FR</a>
+        <a href="../en/" lang="en" hreflang="en" data-lang="en">EN</a>
+      </div>
+      <button type="button" class="theme" id="theme" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre" hidden><svg class="icon moon" aria-hidden="true" width="22" height="22"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true" width="22" height="22"><use href="#i-sun"/></svg></button>
+    </div>
   </div>
 
-  <h1 class="fade show">
-    <img src="../ressources/youtube-icon.png"
-         alt="YouTube"
-         style="height:96px; vertical-align:middle; margin-right:8px;">
-    YouTube Plus
-  </h1>
-
-  <p class="fade show">Améliore ton expérience YouTube avec des outils puissants et discrets</p>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>Quatre outils, directement dans le lecteur YouTube</h1>
+      <p class="hero-sub">Fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi.</p>
+    </div>
+    <video class="teaser" src="../ressources/teaser.mp4" poster="../ressources/teaser.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Fenêtre flottante, capture en un clic, volume progressif et mode cinéma agrandi."></video>
+    <div class="install">
+      <div class="actions">
+        <a class="btn btn-white" href="https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo" target="_blank" rel="noopener">Ajouter à Chrome</a>
+        <a href="#features">Voir les fonctions</a>
+      </div>
+      <p class="meta">Version 1.6.1 · environ 500 utilisateurs · aucune donnée collectée par l&#x27;extension</p>
+    </div>
+  </div>
 </header>
 
-<div class="container fade show">
-  <h2>🚀 Fonctionnalités</h2>
-  <div class="features">
-    <div class="feature"><h3>📺 Lecteur Flottant</h3><p>Regarde tes vidéos dans une fenêtre flottante au-dessus de toutes les autres applications.</p></div>
-    <div class="feature"><h3>📸 Impressions d'Ecran</h3><p>Capture instantanément n’importe quel moment d’une vidéo.</p></div>
-    <div class="feature"><h3>🎬 Mode Cinéma</h3><p>Un mode cinéma plus immersif et confortable.</p></div>
-    <div class="feature"><h3>🔊 Gestion du volume améliorée</h3><p>Un contrôle du volume fluide et précis — fini le son trop fort trop vite.</p></div>
-  </div>
+<main class="wrap">
+  <section id="features">
+    <h2>Fonctionnalités</h2>
+    <p class="lead">Des boutons rouges dans ton lecteur YouTube. Simple comme bonjour.</p>
+    <div class="row">
+      <article class="card feature">
+        <img src="../ressources/feature-floating.webp" alt="" width="1200" height="620" loading="lazy">
+        <div class="feature-text">
+          <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-floating"/></svg>
+          <div><h3>Lecteur flottant</h3><p>La vidéo reste au-dessus de tes autres applications pendant que tu travailles.</p></div>
+        </div>
+      </article>
+      <article class="card feature">
+        <img src="../ressources/feature-screenshot.webp" alt="" width="1200" height="620" loading="lazy">
+        <div class="feature-text">
+          <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-screenshot"/></svg>
+          <div><h3>Capture d&#x27;écran</h3><p>Enregistre l&#x27;image en cours en un clic.</p></div>
+        </div>
+      </article>
+      <article class="card feature">
+        <img src="../ressources/feature-volume.webp" alt="" width="1200" height="620" loading="lazy">
+        <div class="feature-text">
+          <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-volume"/></svg>
+          <div><h3>Volume progressif</h3><p>Un réglage précis, sans sauts de volume.</p></div>
+        </div>
+      </article>
+      <article class="card feature">
+        <img src="../ressources/feature-cinema.webp" alt="" width="1200" height="620" loading="lazy">
+        <div class="feature-text">
+          <svg class="icon" aria-hidden="true" width="28" height="28"><use href="#i-cinema"/></svg>
+          <div><h3>Mode cinéma</h3><p>Une mise en page plus grande et plus immersive.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="help">
+    <h2>Aide en 3 étapes</h2>
+    <ol class="row">
+      <li class="card step"><span class="num" aria-hidden="true">1</span><h3>Ajoute l&#x27;extension</h3><p>Clique sur Ajouter à Chrome, puis confirme dans le store.</p></li>
+      <li class="card step"><span class="num" aria-hidden="true">2</span><h3>Recharge YouTube</h3><p>Les onglets déjà ouverts doivent être actualisés.</p></li>
+      <li class="card step"><span class="num" aria-hidden="true">3</span><h3>Utilise les boutons rouges</h3><p>Ils sont dans le lecteur vidéo.</p></li>
+    </ol>
+  </section>
 
-  <div class="cta">
-    <a class="btn" href="https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo" target="_blank">Ajouter à Chrome</a>
-  </div>
+  <section class="split">
+    <div class="faq">
+      <h2>Questions</h2>
+      <details class="card"><summary>Mes données sont-elles collectées ?</summary><p>Non. L&#x27;extension ne collecte ni n&#x27;utilise tes données.</p></details>
+      <details class="card"><summary>Les boutons n&#x27;apparaissent pas. Que faire ?</summary><p>Recharge l&#x27;onglet YouTube, puis vérifie que l&#x27;extension est activée dans chrome://extensions.</p></details>
+      <details class="card"><summary>Comment signaler un bug ?</summary><p>Utilise le contact indiqué sur la fiche Chrome Web Store.</p></details>
+    </div>
+    <div class="news">
+      <h2>Nouveautés</h2>
+      <ul>
+        <li><b>1.6.1</b><span>Bouton de capture redessiné, icône picture-in-picture corrigée</span></li>
+        <li><b>1.5</b><span>Curseur de volume progressif</span></li>
+        <li><b>1.4</b><span>Correctifs de style après un changement de design YouTube</span></li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>🎨 Intégration fluide</h2>
-  <ul>
-    <li>Boutons directement intégrés au lecteur YouTube.</li>
-    <li>Design natif et discret.</li>
-    <li>Extension légère et respectueuse de la vie privée.</li>
-  </ul>
-</div>
+  <section class="end">
+    <h2>Envie d&#x27;essayer ?</h2>
+    <a class="btn btn-red" href="https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo" target="_blank" rel="noopener">Ajouter à Chrome</a>
+  </section>
+</main>
 
 <footer>
-  <p>Version 1.5 — Développé par Florian Chapon
-     <a href="https://www.linkedin.com/in/florianchapon/" target="_blank">🔗</a>
-     <a href="https://florian-chapon.fr/" target="_blank">🌐</a>
-  </p>
+  <p>Développé par Florian Chapon · <a href="https://www.linkedin.com/in/florianchapon/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://florian-chapon.fr/" target="_blank" rel="noopener">Site web</a><button type="button" class="link" id="manage-cookies" hidden>Gérer les cookies</button></p>
+  <p>Projet indépendant, non affilié à YouTube ou Google ni approuvé par eux.</p>
 </footer>
 
-<script>
-  const frBtn = document.getElementById("frBtn");
-  const themeBtn = document.getElementById("themeBtn");
-
-  frBtn.onclick = () => { window.location.href = "../fr/"; };
-  enBtn.onclick = () => { window.location.href = "../en/"; };
-  themeBtn.onclick = () => {
-    const dark = document.body.dataset.theme === "light";
-    document.body.dataset.theme = dark ? "dark" : "light";
-    themeBtn.textContent = dark ? "☀️" : "🌙";
-    themeBtn.style.transform = "rotate(180deg)";
-    setTimeout(() => themeBtn.style.transform = "", 300);
-  };
-
-  // Init theme based on system preference
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  document.body.dataset.theme = prefersDark ? "dark" : "light";
-  themeBtn.textContent = prefersDark ? "☀️" : "🌙";
-</script>
+<div class="consent card" id="consent" role="region" aria-label="Mesure d&#x27;audience" hidden>
+  <p>Avec ton accord, ce site utilise Google Analytics, qui dépose des cookies, pour compter ses visites. Si tu refuses, rien ne change pour toi. <a href="https://policies.google.com/technologies/partner-sites?hl=fr" target="_blank" rel="noopener">En savoir plus</a></p>
+  <div class="consent-actions">
+    <button type="button" data-consent="denied">Refuser</button>
+    <button type="button" data-consent="granted">Accepter</button>
+  </div>
+</div>
 
 </body>
 </html>
-

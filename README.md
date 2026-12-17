@@ -21,5 +21,5 @@ Add **YouTube Plus** to Chrome from the [Chrome Web Store](https://chromewebstor
 - [LinkedIn](https://www.linkedin.com/in/florianchapon/)  
 
 ## 🛠 Version
-- Current Version: **1.5**  
+- Current Version: **1.6.1**  
 - Developed by **Florian Chapon**  
