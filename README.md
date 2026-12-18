@@ -17,7 +17,7 @@ Welcome to the official GitHub repository for **YouTube Plus**, a Chrome extensi
 Add **YouTube Plus** to Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-plus-floating-pla/gnjcpipdcpjppdhkmckicdaahelekmgo).  
 
 ## 🌐 Links
-- [YouTube Plus website](https://florianchapon.github.io/youtube-plus/)  
+- [YouTube Plus website](https://youtube-plus.florian-chapon.fr/)  
 - [Developer Website](https://florian-chapon.fr/)  
 - [LinkedIn](https://www.linkedin.com/in/florianchapon/)  
 
